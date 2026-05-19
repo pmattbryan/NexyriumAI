@@ -1,0 +1,42 @@
+{
+  "name": "ImageHistory",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "generated",
+        "edited",
+        "variation"
+      ]
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "style": {
+      "type": "string"
+    },
+    "aspect_ratio": {
+      "type": "string"
+    },
+    "original_url": {
+      "type": "string"
+    },
+    "result_url": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "done",
+        "failed"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "type",
+    "prompt"
+  ]
+}   

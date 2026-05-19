@@ -1,0 +1,36 @@
+{
+  "name": "UserMemory",
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "preference",
+        "fact",
+        "goal",
+        "project",
+        "skill",
+        "context",
+        "correction"
+      ]
+    },
+    "key": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "importance": {
+      "type": "number",
+      "default": 5
+    },
+    "last_referenced": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "category",
+    "key",
+    "value"
+  ]
+}

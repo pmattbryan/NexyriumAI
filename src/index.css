@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: 'Inter', sans-serif;
+    --background: 0 0% 97%;
+    --foreground: 220 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+    --primary: 250 80% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 94%;
+    --secondary-foreground: 220 20% 10%;
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 46%;
+    --accent: 250 80% 96%;
+    --accent-foreground: 250 80% 40%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 250 80% 58%;
+    --chart-1: 250 80% 58%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.75rem;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 10% 30%;
+    --sidebar-primary: 250 80% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 250 80% 96%;
+    --sidebar-accent-foreground: 250 80% 40%;
+    --sidebar-border: 220 13% 92%;
+    --sidebar-ring: 250 80% 58%;
+  }
+
+  .dark {
+    --background: 225 20% 7%;
+    --foreground: 220 14% 92%;
+    --card: 225 18% 10%;
+    --card-foreground: 220 14% 92%;
+    --popover: 225 18% 10%;
+    --popover-foreground: 220 14% 92%;
+    --primary: 250 80% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 15% 15%;
+    --secondary-foreground: 220 14% 92%;
+    --muted: 225 15% 15%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 250 40% 18%;
+    --accent-foreground: 250 80% 75%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 225 15% 18%;
+    --input: 225 15% 18%;
+    --ring: 250 80% 62%;
+    --chart-1: 250 80% 62%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 225 20% 8%;
+    --sidebar-foreground: 220 10% 70%;
+    --sidebar-primary: 250 80% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 250 40% 15%;
+    --sidebar-accent-foreground: 250 80% 75%;
+    --sidebar-border: 225 15% 14%;
+    --sidebar-ring: 250 80% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+}
+
+/* Smooth dark/light mode transitions */
+*, *::before, *::after {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+}
+/* Exclude transforms and layout from the global transition */
+.no-transition, .no-transition * { transition: none !important; }
+
+/* Custom scrollbar */
+.scrollbar-thin::-webkit-scrollbar { width: 4px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 9999px; }
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+
+/* Typing animation */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.animate-blink { animation: blink 1s step-end infinite; }
+
+/* Prose overrides for chat */
+.chat-prose pre { margin: 0.75rem 0; border-radius: 0.5rem; overflow-x: auto; }
+.chat-prose p { margin: 0.25rem 0; }
+.chat-prose ul, .chat-prose ol { margin: 0.5rem 0; padding-left: 1.25rem; }
+.chat-prose h1, .chat-prose h2, .chat-prose h3 { margin: 0.75rem 0 0.25rem; }
